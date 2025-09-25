@@ -1,0 +1,114 @@
+basePath: /
+definitions:
+  models.CrawlRequest:
+    properties:
+      url:
+        example: example.com
+        type: string
+    required:
+    - url
+    type: object
+  models.CrawlResult:
+    properties:
+      description:
+        type: string
+      links:
+        items:
+          type: string
+        type: array
+      title:
+        type: string
+    type: object
+  models.ErrorResponse:
+    properties:
+      error:
+        example: Invalid URL format
+        type: string
+    type: object
+  models.SummarizeResponse:
+    properties:
+      summary:
+        example: This website is about example domain usage and provides information
+          about how example domains work.
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: A web crawler service that can crawl websites and summarize content
+    using Google's Gemini AI
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: Go Crawler API
+  version: "1.0"
+paths:
+  /crawl:
+    post:
+      consumes:
+      - application/json
+      description: Crawl a website and extract title, description, and links
+      parameters:
+      - description: Crawl request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CrawlRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully crawled website
+          schema:
+            $ref: '#/definitions/models.CrawlResult'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Crawl a website
+      tags:
+      - crawl
+  /summarize:
+    post:
+      consumes:
+      - application/json
+      description: Crawl a website and generate an AI summary of its content using
+        Gemini
+      parameters:
+      - description: Summarize request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/models.CrawlRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Successfully summarized website
+          schema:
+            $ref: '#/definitions/models.SummarizeResponse'
+        "400":
+          description: Bad request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Summarize website content
+      tags:
+      - summarize
+schemes:
+- http
+- https
+swagger: "2.0"
